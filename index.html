@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাড়ার পাঠাগার চ্যালেঞ্জ</title>
+<meta name="claude:search" content="A one-hour Python problem-solving challenge page themed around a neighbourhood library, with a live countdown timer for a fixed class time slot. Students solve five step-by-step problems on lists, dicts, sets, classes, inheritance, custom exceptions and JSON files that build into a library app which remembers its data. After time runs out, solutions unlock with a result code and show logic, workflow, code explained line by line, sample runs and a command-by-command simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f0e3,#0b1020);--ink:light-dark(#1b2233,#e8e6df);--muted:light-dark(#5b6378,#a3abc0);--card:light-dark(#fffdf8,#121a2e);--line:light-dark(#e2d8c3,#263252);--board:#1e2a4a;--board2:#18223d;--chalk:#f7f1e3;--led:#ffd27a;--ball:#c8442b;--ball-soft:light-dark(#fbe6df,#3a1a14);--ok:#2f9e6d;--code:#0e1528;--hl:#243358}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--board);color:var(--chalk);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 26px,transparent 26px 34px,rgba(255,210,122,.06) 34px 58px,transparent 58px 64px,rgba(200,68,43,.07) 64px 84px,transparent 84px 150px);padding:28px 0 40px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+.brand{font-family:"Baloo Da 2";font-weight:800;font-size:20px;letter-spacing:.2px}
+.brand b{color:var(--ball)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.1);font-weight:600;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:#a3abc0}
+.pill.live .dot{background:var(--ball);animation:pulse 1.2s infinite}
+.pill.done .dot{background:var(--led)}
+@keyframes pulse{50%{opacity:.25}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800}
+.hero p{color:#d8dcea;max-width:34em;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{background:var(--board2);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:10px;font-size:15px}
+.sb{background:#0a1124;border:6px solid #33447a;border-radius:22px;padding:22px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 0 2px #141d36;position:relative}
+.sb-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:#a9b6d6;font-size:15px}
+.sb-lab{font-family:"Baloo Da 2";font-weight:700;font-size:20px;color:var(--chalk)}
+.digits{display:flex;justify-content:center;gap:10px;margin:18px 0 8px}
+.dg{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dg b{font-family:"JetBrains Mono";font-weight:700;font-size:clamp(46px,8vw,84px);line-height:1;color:var(--led);background:#070b17;border-radius:12px;padding:10px 12px;min-width:2.2ch;text-align:center;text-shadow:0 0 18px rgba(255,214,110,.45);border:1px solid #173a29}
+.dg small{color:#9aa7c8;font-size:14px}
+.colon{font-family:"JetBrains Mono";font-size:clamp(40px,7vw,72px);color:#5d6a8f;align-self:flex-start;padding-top:8px}
+.sb.hot .dg b{color:#ff8a8d;text-shadow:0 0 18px rgba(255,80,80,.5)}
+.bar{height:10px;border-radius:99px;background:#151f3a;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--led),var(--ball));transition:width .8s}
+.stumps{position:absolute;right:-6px;top:-34px;width:64px;transform:rotate(8deg)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">ohy<b>.</b>dev</div>
+      <div class="pill" id="pill"><span class="dot"></span><span id="pilltx">লোড হচ্ছে</span></div>
+    </div>
+    <div class="hgrid">
+      <div>
+        <h1>পাড়ার পাঠাগার</h1>
+        <p>১ ঘণ্টার Python চ্যালেঞ্জ। পাঁচটা ছোট ধাপ, আর শেষ ধাপে আপনার হাতেই তৈরি হবে একটা লাইব্রেরি অ্যাপ, যেটা বন্ধ করে আবার চালালেও কিছু ভোলে না।</p>
+        <div class="meta">
+          <span id="mdate">আজ রাত ৯টা থেকে ১০টা</span>
+          <span>Class 05 থেকে 07</span>
+          <span>list · dict · set · class · inheritance · file · try/except</span>
+        </div>
+      </div>
+      <div class="sb" id="sb">
+        <svg class="stumps" viewBox="0 0 64 90" aria-hidden="true"><rect x="4" y="62" width="56" height="13" rx="2" fill="#c8442b"/><rect x="4" y="62" width="6" height="13" fill="#a3361f"/><rect x="8" y="48" width="50" height="13" rx="2" fill="#f3ead2"/><rect x="8" y="48" width="6" height="13" fill="#d9ccaa"/><rect x="2" y="34" width="54" height="13" rx="2" fill="#ffd27a"/><rect x="2" y="34" width="6" height="13" fill="#e3b45c"/><path d="M44 34v14l4-3 4 3V34z" fill="#c8442b"/><rect x="6" y="76" width="52" height="4" rx="2" fill="#0a1124" opacity=".5"/></svg>
+        <div class="sb-row" style="padding-right:52px"><span class="sb-lab" id="sblab">শুরু হতে বাকি</span><span id="sbsub">রাত ৯:০০</span></div>
+        <div class="digits" aria-live="polite">
+          <div class="dg"><b id="hh">--</b><small>ঘণ্টা</small></div><span class="colon">:</span>
+          <div class="dg"><b id="mm">--</b><small>মিনিট</small></div><span class="colon">:</span>
+          <div class="dg"><b id="ss">--</b><small>সেকেন্ড</small></div>
+        </div>
+        <div class="bar"><i id="barf"></i></div>
+        <div class="sb-row" style="margin-top:8px"><span>৯:০০</span><span id="sbmid">লক্ষ্য: সময়ের মধ্যে Part 5</span><span>১০:০০</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec{padding:52px 0}
+.lede{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.lede{grid-template-columns:minmax(0,1fr)}}
+.lede p{margin:14px 0 0;max-width:36em}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.rules h3{font-size:22px;margin-bottom:10px}
+.rule{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line);align-items:center}
+.rule:first-of-type{border-top:0}
+.chip{font-family:"JetBrains Mono";font-weight:700;text-align:center;padding:6px 0;border-radius:10px;background:var(--board);color:var(--led)}
+.chip.r{background:var(--ball);color:#fff}
+.note{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--ball-soft);font-weight:600}
+</style>
+<section class="sec">
+  <div class="wrap lede">
+    <div>
+      <h2>রুমি আপার খাতা</h2>
+      <p>মহল্লার ক্লাবঘরে একটা ছোট পাঠাগার। লাইব্রেরিয়ান রুমি আপা খাতায় লিখে রাখেন কে কোন বই নিল। খাতার পাতা ছেঁড়ে, কেউ কেউ একসাথে চারটা বই নিয়ে মাসের পর মাস ফেরত দেয় না, আর যে বইয়ের একটা কপিও নেই সেটাও কেউ "নিয়ে গেছে" বলে লেখা থাকে। আজ আমরা তার জন্য একটা প্রোগ্রাম বানাব।</p>
+      <p>প্রতিটা Part আগের Part-এর উপর দাঁড়িয়ে আছে। একটা শেষ করে পরেরটায় যান। কোনো submit নেই, শুধু নিজের কম্পিউটারে লিখে টেস্টগুলো মিলিয়ে দেখবেন। সময় শেষ হলে এখানেই solution ধাপে ধাপে খুলবে।</p>
+    </div>
+    <div class="rules">
+      <h3>পাঠাগারের নিয়ম</h3>
+      <div class="rule"><span class="chip">২টা</span><span>সাধারণ সদস্য একসাথে সর্বোচ্চ ২টা বই নিতে পারবে</span></div>
+      <div class="rule"><span class="chip">৪টা</span><span>প্রিমিয়াম সদস্য (নীলা) একসাথে ৪টা বই</span></div>
+      <div class="rule"><span class="chip r">০</span><span>কপি শূন্য হলে বই দেওয়া যাবে না</span></div>
+      <div class="rule"><span class="chip">৳</span><span>দেরিতে জরিমানা: সাধারণ দিনে ৫ টাকা, প্রিমিয়াম প্রথম ৩ দিন ফ্রি, তারপর দিনে ২ টাকা</span></div>
+      <div class="note">বড় হাতে-ছোট হাতে (b3, B3) বা আগে-পিছে ফাঁকা জায়গা থাকলেও যেন কাজ করে। কোড নিজে লিখবেন, AI শুধু error বোঝার জন্য।</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.parts-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.parts-head p{margin:0;color:var(--muted)}
+.lock{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:44px 24px;text-align:center}
+.lock h3{font-size:28px;margin:12px 0 6px}
+.lock p{color:var(--muted);margin:0}
+.lock .big{font-family:"JetBrains Mono";font-weight:700;font-size:40px;color:var(--ball)}
+.plist{display:grid;gap:18px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px}
+@media(max-width:640px){.part{grid-template-columns:minmax(0,1fr);gap:10px}}
+.pn{background:var(--board);color:var(--chalk);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;align-self:start}
+.pn b{font-family:"Baloo Da 2";font-size:44px;line-height:1;color:var(--led)}
+.pn small{font-size:13px;color:#b3bdd9}
+.part h3{font-size:25px}
+.part .t{display:inline-block;margin-left:8px;font-family:"Hind Siliguri";font-size:14px;font-weight:600;background:var(--ball-soft);color:var(--ball);padding:2px 10px;border-radius:99px;vertical-align:middle}
+.part p{margin:10px 0 0}
+.part ul{margin:10px 0 0;padding-left:20px}
+.part li{margin:4px 0}
+.part.final{border:2px solid var(--ball)}
+.part.final .pn{background:var(--ball)}
+.part.final .pn b{color:#fff}
+.part.final .pn small{color:#ffe4dc}
+.tests{margin-top:14px;background:var(--code);color:#dde3f2;border-radius:14px;padding:14px 16px;font:14.5px/1.7 "JetBrains Mono",monospace}
+.tests div{white-space:pre-wrap}
+.tests .k{color:var(--led)}
+.tests .ok{color:#ffd27a}
+code.i{font-family:"JetBrains Mono";font-size:.9em;background:light-dark(#efe6d3,#1c2744);padding:1px 6px;border-radius:6px}
+.datab{position:relative;margin-top:12px;background:var(--code);border-radius:14px}
+.datab pre{margin:0;padding:14px 16px;color:#dde3f2;font:13.5px/1.7 "JetBrains Mono",monospace;overflow-x:auto}
+.cpy{position:absolute;right:10px;top:10px;border:0;border-radius:8px;padding:6px 12px;min-height:36px;background:var(--led);color:#1b2233;font-weight:700}
+</style>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="parts-head"><h2>পাঁচটা ধাপ</h2><p id="partsnote">প্রতিটা ধাপের পাশে আনুমানিক সময় দেওয়া আছে</p></div>
+    <div class="lock" id="lock">
+      <div class="big" id="lockt">--:--:--</div>
+      <h3>রাত ৯টায় problem খুলবে</h3>
+      <p>এই পেজটা খুলে রাখুন। সময় হলে নিজে থেকেই প্রশ্নগুলো চলে আসবে।</p>
+    </div>
+    <div class="plist" id="plist" hidden>
+      <article class="part">
+        <div class="pn"><small>Part</small><b>১</b></div>
+        <div>
+          <h3>তাকের হিসাব <span class="t">৮ মিনিট</span></h3>
+          <p>নিচের list-টা কপি করে <code class="i">library_data.py</code> নামে একটা ফাইলে রাখুন। প্রতিটা বই একটা dict। Part 2 আর Part 5-ও এই ফাইল import করবে।</p>
+          <div class="datab"><button class="cpy" id="cpydata" type="button">কপি</button><pre id="datacode">books = [
+    {"id": "B1", "title": "Pather Panchali", "author": "Bibhutibhushan", "cat": "Novel", "copies": 2},
+    {"id": "B2", "title": "Aranyak", "author": "Bibhutibhushan", "cat": "Novel", "copies": 1},
+    {"id": "B3", "title": "Feluda", "author": "Satyajit", "cat": "Detective", "copies": 3},
+    {"id": "B4", "title": "Byomkesh", "author": "Sharadindu", "cat": "Detective", "copies": 0},
+    {"id": "B5", "title": "Himu", "author": "Humayun", "cat": "Novel", "copies": 4},
+    {"id": "B6", "title": "Python 101", "author": "Ohy", "cat": "Programming", "copies": 2},
+]</pre></div>
+          <p>আরেকটা ফাইলে import করে প্রিন্ট করুন:</p>
+          <ul><li>মোট কয়টা বই আর মোট কয়টা কপি</li><li>প্রতিটা ক্যাটাগরিতে কয়টা বই (একটা dict-এ গুনে)</li><li>সব লেখকের নাম, duplicate ছাড়া, সাজানো (set)</li><li>যে বইয়ের কপি 0, সেগুলোর নাম (এক লাইনের list comprehension)</li></ul>
+          <div class="tests"><div><span class="k">আউটপুট</span></div><div><span class="ok">মোট বই: 6, মোট কপি: 12</span></div><div><span class="ok">Novel: 3টা · Detective: 2টা · Programming: 1টা</span></div><div><span class="ok">লেখক: ['Bibhutibhushan', 'Humayun', 'Ohy', 'Satyajit', 'Sharadindu']</span></div><div><span class="ok">এখন নেই: ['Byomkesh']</span></div></div>
+        </div>
+      </article>
+      <article class="part">
+        <div class="pn"><small>Part</small><b>২</b></div>
+        <div>
+          <h3>আইডি দিয়ে খোঁজা আর পড়ার রুচি <span class="t">১০ মিনিট</span></h3>
+          <p>list থেকে একটা dict বানান, যেখানে key হবে বইয়ের আইডি। তারপর একটা আইডি input নিয়ে বইয়ের নাম, লেখক আর কপি দেখান। ভুল আইডিতে crash করবে না, বলবে "এই আইডির কোনো বই নেই"।</p>
+          <p>এরপর দুই পাঠকের পড়া বই: <code class="i">rafi = {"B1", "B3", "B5", "B6"}</code> আর <code class="i">nila = {"B3", "B4", "B5"}</code>। set operation দিয়ে প্রিন্ট করুন (আইডি না, বইয়ের নাম):</p>
+          <ul><li>দুজনেই পড়েছে কোন বই</li><li>নীলাকে কোন বই সাজেস্ট করবেন: রাফি পড়েছে কিন্তু নীলা পড়েনি</li><li>দুজন মিলে মোট কয়টা আলাদা বই পড়েছে</li></ul>
+          <div class="tests"><div><span class="k">টেস্ট</span> আইডি " b3 " → <span class="ok">Feluda (Satyajit), কপি আছে 3টা</span></div><div><span class="k">টেস্ট</span> আইডি B9 → <span class="ok">এই আইডির কোনো বই নেই</span></div><div>→ <span class="ok">দুজনেই পড়েছে: ['Feluda', 'Himu']</span></div><div>→ <span class="ok">নীলাকে সাজেস্ট: ['Pather Panchali', 'Python 101']</span></div><div>→ <span class="ok">মোট আলাদা বই: 5</span></div></div>
+        </div>
+      </article>
+      <article class="part">
+        <div class="pn"><small>Part</small><b>৩</b></div>
+        <div>
+          <h3>Book class <span class="t">১০ মিনিট</span></h3>
+          <p><code class="i">library.py</code> ফাইলে একটা <code class="i">Book</code> class লিখুন। dict-এ যে কেউ কপির সংখ্যা বদলে দিতে পারে, class-এ সেটা বন্ধ করব:</p>
+          <ul><li><code class="i">Book(book_id, title, copies)</code>, আর কপির সংখ্যা private: <code class="i">__copies</code></li><li><code class="i">copies</code> একটা <code class="i">@property</code>: বাইরে থেকে পড়া যাবে, বদলানো যাবে না</li><li><code class="i">borrow()</code> → কপি থাকলে এক কমিয়ে True, না থাকলে False</li><li><code class="i">give_back()</code> → এক বাড়ায়</li><li><code class="i">info()</code> → <code class="i">"B4 | Byomkesh | কপি: 0"</code> এরকম লেখা return করবে</li></ul>
+          <div class="tests"><div><span class="k">টেস্ট</span> b = Book("B4", "Byomkesh", 1)</div><div>   borrow() দুইবার → <span class="ok">True, False</span></div><div>   info() → <span class="ok">B4 | Byomkesh | কপি: 0</span></div><div>   give_back() তারপর b.copies → <span class="ok">1</span></div><div style="color:#a3abc0">অনুমান করুন, তারপর চালান: b.copies = 10 লিখলে কী হয়? আর b.__copies = 99 লেখার পর b.copies কত দেখায়?</div></div>
+        </div>
+      </article>
+      <article class="part">
+        <div class="pn"><small>Part</small><b>৪</b></div>
+        <div>
+          <h3>সদস্য আর নিজের error <span class="t">১৫ মিনিট</span></h3>
+          <p>একই <code class="i">library.py</code>-তে যোগ করুন:</p>
+          <ul><li>নিজের error: <code class="i">LibraryError(Exception)</code>, আর তার দুই সন্তান <code class="i">LimitError</code> ও <code class="i">NotAvailableError</code></li><li><code class="i">Member(name, limit=2)</code>, প্রত্যেকের নিজের <code class="i">borrowed</code> list</li><li><code class="i">borrow(book)</code>: লিমিট শেষ হলে raise LimitError, কপি না থাকলে raise NotAvailableError</li><li><code class="i">return_book(book)</code>: যে বই নেয়নি সেটা ফেরত দিতে চাইলে raise LibraryError</li><li><code class="i">fine(days_late)</code>: দিনে ৫ টাকা</li><li><code class="i">PremiumMember(Member)</code>: <code class="i">super()</code> দিয়ে লিমিট ৪, আর <code class="i">fine()</code> override: প্রথম ৩ দিন ফ্রি, তারপর দিনে ২ টাকা</li></ul>
+          <p>print না, raise। কোন ভুল কীভাবে দেখাবে, সেটা ঠিক করবে যে ডেকেছে, try/except দিয়ে।</p>
+          <div class="tests"><div><span class="k">টেস্ট</span> সাধারণ সদস্য Rafi নেবে Feluda(3), Himu(4), Byomkesh(0)</div><div>   → <span class="ok">✓ Feluda, ✓ Himu, ✗ Rafi-এর লিমিট 2টা, আগে একটা ফেরত দিন</span></div><div><span class="k">টেস্ট</span> প্রিমিয়াম Nila নেবে Byomkesh → <span class="ok">✗ Byomkesh এখন নেই</span></div><div><span class="k">টেস্ট</span> Rafi ফেরত দেবে Byomkesh → <span class="ok">✗ Rafi তো Byomkesh নেয়নি</span></div><div><span class="k">টেস্ট</span> ৫ দিন দেরি → <span class="ok">Rafi 25 টাকা, Nila 4 টাকা</span></div></div>
+        </div>
+      </article>
+      <article class="part final">
+        <div class="pn"><small>Part</small><b>৫</b></div>
+        <div>
+          <h3>আসল চ্যালেঞ্জ: যে অ্যাপ ভোলে না <span class="t">১৭ মিনিট</span></h3>
+          <p><code class="i">library_app.py</code> লিখুন। loop দিয়ে কমান্ড নেবে, যতক্ষণ না <code class="i">quit</code> আসে:</p>
+          <ul><li><code class="i">borrow নাম আইডি</code> আর <code class="i">return নাম আইডি</code> (নতুন নাম এলে নতুন সদস্য, nila প্রিমিয়াম)</li><li><code class="i">show</code> → সব বইয়ের info() আর প্রতিটা সদস্যের বইয়ের list</li><li><code class="i">quit</code> → সব হিসাব <code class="i">library.json</code>-এ সেভ করে বের হবে</li></ul>
+          <p>শুরুতে <code class="i">library.json</code> থাকলে সেখান থেকে আগের হিসাব load, না থাকলে Part 1-এর কপি দিয়ে নতুন শুরু। প্রতিটা সফল কাজ <code class="i">log.txt</code>-এ এক লাইন করে যোগ হবে। ভুল ফরম্যাট, অচেনা আইডি, অচেনা কমান্ড বা নিয়ম ভাঙা, কোনোটাতেই crash করবে না। Part 1, 3, 4 import করে ব্যবহার করতে হবে, নতুন করে লেখা যাবে না।</p>
+          <div class="tests">
+            <div><span class="k">রান ১</span> (ফাইল নেই) borrow rafi b1 · borrow rafi b4 · borrow rafi b9 · borrow rafi b3 · borrow rafi b5 · return rafi b6 · borrow nila · borrow nila b5 · quit</div><div>   → <span class="ok">✓ · এখন নেই · আইডির কোনো বই নেই · ✓ · লিমিট · নেয়নি · এভাবে লিখুন · ✓ · সেভ হয়েছে</span></div>
+            <div><span class="k">রান ২</span> (প্রোগ্রাম আবার চালু) return rafi B1 · borrow rafi b5 · lend rafi b2 · show</div><div>   → <span class="ok">"আগের হিসাব লোড হলো", ✓ · ✓ · 'lend' কমান্ড চিনি না</span></div><div>   → <span class="ok">show-তে B1 কপি 2, B5 কপি 2, rafi: ['B3', 'B5'], nila: ['B5']</span></div>
+            <div style="color:#a3abc0">log.txt-এ দুই রান মিলিয়ে ৫টা লাইন থাকবে।</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.res{background:var(--board);color:var(--chalk);padding:56px 0 64px}
+.res h2{color:var(--chalk)}
+.res .sub{color:#d8dcea;margin:10px 0 0;max-width:40em}
+.wait{margin-top:24px;background:var(--board2);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.wait{grid-template-columns:minmax(0,1fr)}}
+.wait h3{font-size:26px}
+.wait p{color:#d8dcea;margin:8px 0 0}
+.codeform{display:flex;gap:10px;flex-wrap:wrap}
+.codeform input{flex:1 1 200px;font:600 18px "JetBrains Mono";padding:12px 14px;border-radius:12px;border:2px solid #34467a;background:#0a1124;color:var(--led);text-transform:uppercase;min-height:48px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;min-height:46px;background:var(--ball);color:#fff}
+.btn.g{background:rgba(255,255,255,.12);color:var(--chalk)}
+.btn.l{background:var(--board);color:var(--chalk)}
+.btn:disabled{opacity:.45;cursor:default}
+.err{color:#ff9c9e;font-weight:600;min-height:1.6em;margin-top:6px;font-size:15px}
+</style>
+<section class="res" id="results">
+  <div class="wrap">
+    <h2>সমাধান: পাজল কীভাবে মিলল</h2>
+    <p class="sub" id="ressub">সময় শেষ হলে এখানে প্রতিটা Part-এর লজিক, কাজের ধারা আর কোড ধাপে ধাপে খুলবে।</p>
+    <div class="wait" id="wait">
+      <div><h3 id="waith">সময় শেষ হওয়ার অপেক্ষা</h3><p id="waitp">রাত ১০টার পরে স্যার রেজাল্ট কোড দেবেন। কোডটা এখানে বসালেই solution খুলে যাবে।</p></div>
+      <form class="codeform" id="codeform" autocomplete="off">
+        <input id="rcode" placeholder="OHY-XXXXXX" aria-label="রেজাল্ট কোড" disabled>
+        <button class="btn" id="rbtn" disabled>খুলুন</button>
+        <div class="err" id="rerr" style="flex-basis:100%"></div>
+      </form>
+    </div>
+    <div id="sol" hidden></div>
+  </div>
+</section>
+
+<style>
+.puz{margin:28px 0 8px}
+.puz svg{width:100%;min-width:640px;display:block}
+.pc path{fill:#22305a;stroke:#3a4d84;stroke-width:2;transition:fill .25s}
+.pc text{fill:var(--chalk);font:600 21px "Hind Siliguri";pointer-events:none}
+.pc .n{fill:var(--led);font:800 30px "Baloo Da 2"}
+.pc{cursor:pointer}
+.pc:hover path,.pc:focus path{fill:#2b3d70}
+.pc.on path{fill:var(--ball);stroke:#ff8b8e}
+.pc.seen path{fill:#30477e}
+.pc.on .n{fill:#fff}
+.puzcap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#d8dcea;font-size:15px}
+.tabs{display:flex;gap:8px;margin:26px 0 0;flex-wrap:wrap}
+.tab{border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--chalk);border-radius:99px;padding:8px 16px;font-weight:600;min-height:44px}
+.tab[aria-selected=true]{background:var(--chalk);color:var(--board)}
+.panel{margin-top:20px;background:var(--card);color:var(--ink);border-radius:22px;padding:26px}
+.panel h3{font-size:30px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:18px}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h4{margin:0 0 10px;font:700 19px "Baloo Da 2"}
+.box p{margin:0 0 10px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px;font-weight:600}
+.flow em{font-style:normal;color:var(--ball);font-weight:800}
+.pit li{margin:6px 0}
+</style>
+
+<style>
+.coder{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:22px}
+@media(max-width:900px){.coder{grid-template-columns:minmax(0,1fr)}}
+.code{background:var(--code);border-radius:16px;padding:14px 0;font:14.5px/1.75 "JetBrains Mono",monospace;color:#dde3f2;overflow-x:auto}
+.ln{display:flex;padding:0 16px 0 0;white-space:pre;transition:opacity .3s,background .3s}
+.ln .lc{white-space:pre;flex:1}
+.ln i{font-style:normal;width:3.2em;flex:none;text-align:right;padding-right:14px;color:#56628a;user-select:none}
+.ln.later{opacity:.16}
+.ln.now{background:var(--hl);box-shadow:inset 4px 0 0 var(--led)}
+.kw{color:#ff9e7a}.st{color:#a8e39a}.nu{color:#ffd479}.cm{color:#7380a6;font-style:italic}.fn{color:#8fd0ff}
+.stepper{display:flex;flex-direction:column;gap:12px}
+.sbox{background:var(--bg);border-radius:16px;padding:18px;border:1px solid var(--line);flex:1}
+.sbox .c{font-family:"Baloo Da 2";font-weight:700;color:var(--ball);font-size:16px}
+.sbox p{margin:6px 0 0;font-size:17px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--muted);font:700 13px "JetBrains Mono";padding:0}
+.dots button.on{background:var(--ball);border-color:var(--ball);color:#fff}
+.dots button.dn{background:var(--board);border-color:var(--board);color:var(--led)}
+.nav{display:flex;gap:10px}
+.nav .btn{flex:1}
+.term{max-height:340px;overflow:auto;background:#070b17;color:#dde3f2;border-radius:16px;padding:14px 16px;font:14px/1.7 "JetBrains Mono",monospace;min-height:120px;white-space:pre-wrap}
+.term .in{color:var(--led)}
+.term .rs{color:#ffd27a;font-weight:700}
+.term .bad{color:#ff8b8e}
+.runbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.runbar .btn{min-height:44px;padding:8px 14px}
+</style>
+
+<style>
+.sim{margin-top:22px;border:2px solid var(--ball);border-radius:20px;padding:20px;background:light-dark(#fffaf3,#141b30)}
+.sim h4{margin:0;font:800 24px "Baloo Da 2"}
+.sim .lead{margin:6px 0 14px;color:var(--muted)}
+.balls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.bc{min-width:44px;height:44px;padding:0 8px;border-radius:22px;display:grid;place-items:center;font:700 15px "JetBrains Mono";background:var(--card);border:2px solid var(--line);color:var(--muted)}
+.bc.done{background:var(--board);border-color:var(--board);color:var(--led)}
+.bc.cur{background:var(--ball);border-color:var(--ball);color:#fff;transform:scale(1.12)}
+.bc.skip{text-decoration:line-through}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tile small{color:var(--muted);font-size:13px;display:block}
+.tile b{font:700 26px "JetBrains Mono"}
+.conds{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cond{font:600 14px "JetBrains Mono";padding:7px 12px;border-radius:10px;border:2px solid var(--ok);color:var(--ok);background:var(--card)}
+.cond.f{border-color:var(--ball);color:var(--ball);text-decoration:line-through}
+.why{background:var(--card);border-left:5px solid var(--led);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:17px}
+.mems{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mem small{color:var(--muted)}.mem code{font:700 13px "JetBrains Mono";background:var(--board);color:var(--led);padding:2px 7px;border-radius:6px}.mem em{color:var(--muted)}
+.tile.chg{border-color:var(--ball);box-shadow:0 0 0 2px var(--ball-soft)}.tile.chg b{color:var(--ball)}
+.tile small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cond.off{opacity:.35;border-color:var(--line);color:var(--muted)}
+.cond.x{border-color:var(--ball);color:#fff;background:var(--ball)}
+.arr{align-self:center;color:var(--muted);font-weight:800}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px}
+@media(max-width:800px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.fl{font:700 14px "JetBrains Mono";color:var(--muted);margin:8px 0 4px}
+.file{margin:0;background:light-dark(#fffaf0,#0a1124);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font:13px/1.55 "JetBrains Mono",monospace;max-height:240px;overflow:auto;white-space:pre;transition:box-shadow .3s}
+.file.new{box-shadow:0 0 0 3px var(--led)}
+.simdone{margin-top:12px;padding:14px;border-radius:14px;background:var(--board);color:var(--led);font:800 24px "Baloo Da 2";text-align:center}
+</style>
+
+<style>
+footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.alink{background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 14px;min-height:44px}
+.modal{position:fixed;inset:0;background:rgba(5,8,20,.72);display:grid;place-items:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.mcard{background:var(--card);color:var(--ink);border-radius:20px;padding:24px;width:min(420px,100%)}
+.mcard h3{font-size:26px;margin-bottom:12px}
+.mcard label{display:block;font-weight:600;margin-top:12px;font-size:15px}
+.mcard input{width:100%;font:16px "Hind Siliguri";padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px;min-height:46px}
+.mrow{display:flex;gap:10px;margin-top:18px}
+.mrow .btn{flex:1}
+.mcard .err{color:var(--ball)}
+.admin{position:fixed;right:16px;bottom:16px;z-index:15;width:min(380px,calc(100% - 32px));background:var(--card);color:var(--ink);border:2px solid var(--board);border-radius:18px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.admin[hidden]{display:none}
+.admin h4{margin:0;font:800 20px "Baloo Da 2";display:flex;justify-content:space-between;align-items:center}
+.admin h4 button{background:none;border:0;color:var(--muted);font-size:14px;min-height:36px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-weight:600}
+.sw:first-of-type{border-top:0}
+.tg{position:relative;width:54px;height:30px;border-radius:99px;border:0;background:var(--line);flex:none;padding:0}
+.tg::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-checked=true]{background:var(--ok)}
+.tg[aria-checked=true]::after{left:28px}
+.rc{display:flex;gap:8px;align-items:center;margin-top:6px}
+.rc code{flex:1;font:700 20px "JetBrains Mono";background:var(--board);color:var(--led);border-radius:10px;padding:8px 12px;text-align:center}
+.rc .btn{min-height:44px;padding:8px 12px}
+.admin .hint{font-size:13.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.admin.min .body{display:none}
+</style>
+<footer>
+  <div class="wrap">
+    <span>ohy.dev · Modern AI Powered Fullstack Development</span>
+    <button class="alink" id="aopen">Admin</button>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <form class="mcard" id="aform" autocomplete="off">
+    <h3>Admin লগইন</h3>
+    <label for="aemail">ইমেইল</label>
+    <input id="aemail" autocomplete="username">
+    <label for="apass">পাসওয়ার্ড</label>
+    <input id="apass" type="password" autocomplete="current-password">
+    <div class="err" id="aerr"></div>
+    <div class="mrow"><button type="button" class="btn l" id="aclose">বাতিল</button><button class="btn" id="ago">লগইন</button></div>
+  </form>
+</div>
+
+<aside class="admin" id="admin" hidden>
+  <h4>Admin প্যানেল <span><button id="amin">ছোট করো</button><button id="aout">লগআউট</button></span></h4>
+  <div class="body">
+    <div class="sw"><span>রেজাল্ট দেখাও</span><button class="tg" id="tgres" role="switch" aria-checked="false" aria-label="রেজাল্ট দেখাও"></button></div>
+    <div class="sw"><span>সময়ের আগেই problem দেখো</span><button class="tg" id="tgprev" role="switch" aria-checked="true" aria-label="সময়ের আগেই problem দেখো"></button></div>
+    <div style="padding-top:10px;border-top:1px dashed var(--line);font-weight:600">ছাত্রদের জন্য রেজাল্ট কোড</div>
+    <div class="rc"><code id="acode">------</code><button class="btn" id="acopy">কপি</button></div>
+    <button class="btn l" id="amsg" style="width:100%;margin-top:8px">WhatsApp মেসেজ কপি</button>
+    <p class="hint">ডাটাবেস নেই, তাই সুইচটা শুধু এই ব্রাউজারে কাজ করে (স্ক্রিন শেয়ারে সবাই দেখবে)। ছাত্রদের নিজের ফোনে খুলতে কোডটা দিন, সময় শেষ হলে তারা পেজে বসিয়ে solution দেখতে পাবে।</p>
+  </div>
+</aside>
+
+<script>
+const CFG = {"start": "2026-12-20T21:00:00+06:00", "end": "2026-12-20T22:00:00+06:00", "dateLabel": "আজ, ২০ ডিসেম্বর · রাত ৯টা থেকে ১০টা", "admin": "ifte@samul", "salt": "740hrLLbLbUfTOjYDw1NkQ==", "iter": 150000};
+const SIMTESTS = [{"label": "রান ১: প্রথমবার (ফাইল নেই)", "cmds": ["borrow rafi b1", "borrow rafi b4", "borrow rafi b9", "borrow rafi b3", "borrow rafi b5", "return rafi b6", "borrow nila", "borrow nila b5", "quit"]}, {"label": "রান ২: আবার চালু (ফাইল থেকে)", "cmds": ["return rafi B1", "borrow rafi b5", "lend rafi b2", "show", "quit"]}];
+const BOX = {"sol": {"iv": "cPsL2yBy9PqtNGCz", "ct": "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"}, "adm": {"iv": "PC6BQhc/Y8ZZrslX", "ct": "c0BeMBtZiWikdGQxqc941kBW7C3gB0f9fEQ="}};
+</script>
+<script>
+{
+const START = Date.parse(CFG.start), END = Date.parse(CFG.end);
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const bn = (s) => String(s).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+const store = {
+  get(k, s) { try { return (s ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } },
+  set(k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} },
+  del(k, s) { try { (s ? sessionStorage : localStorage).removeItem(k); } catch (e) {} },
+};
+
+// ---------- crypto ----------
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const norm = (s) => String(s).toUpperCase().replace(/[^A-Z0-9]/g, "");
+async function keyFrom(secret) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(CFG.salt), iterations: CFG.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+async function open(secret, box) {
+  const key = await keyFrom(secret);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, key, b64(box.ct));
+  return new TextDecoder().decode(pt);
+}
+
+// ---------- state ----------
+const S = { sol: null, code: null, admin: false, showRes: false, preview: true, part: 0, seen: new Set() };
+
+// ---------- timer ----------
+const pad = (n) => String(n).padStart(2, "0");
+function phase(now) { return now < START ? "before" : now < END ? "live" : "ended"; }
+let lastPhase = null;
+function tick() {
+  const now = Date.now(), ph = phase(now);
+  const left = ph === "before" ? START - now : ph === "live" ? END - now : 0;
+  const t = Math.max(0, Math.floor(left / 1000));
+  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+  $("hh").textContent = pad(h); $("mm").textContent = pad(m); $("ss").textContent = pad(s);
+  $("lockt").textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+  const pct = ph === "before" ? 0 : ph === "live" ? ((now - START) / (END - START)) * 100 : 100;
+  $("barf").style.width = pct + "%";
+  $("sb").classList.toggle("hot", ph === "live" && left < 10 * 60000);
+  if (ph !== lastPhase) { lastPhase = ph; render(); }
+}
+
+function render() {
+  const ph = phase(Date.now());
+  const pill = $("pill");
+  pill.className = "pill" + (ph === "live" ? " live" : ph === "ended" ? " done" : "");
+  $("pilltx").textContent = ph === "before" ? "শুরু হয়নি" : ph === "live" ? "চ্যালেঞ্জ চলছে" : "সময় শেষ";
+  $("sblab").textContent = ph === "before" ? "শুরু হতে বাকি" : ph === "live" ? "বাকি সময়" : "সময় শেষ";
+  $("sbsub").textContent = ph === "before" ? "রাত ৯:০০" : ph === "live" ? "শেষ রাত ১০:০০" : "বই বন্ধ করুন";
+  const showProblems = ph !== "before" || (S.admin && S.preview);
+  $("lock").hidden = showProblems;
+  $("plist").hidden = !showProblems;
+  const showSol = !!S.sol && ((S.admin && S.showRes) || (!S.admin && ph === "ended"));
+  $("sol").hidden = !showSol;
+  $("wait").hidden = showSol;
+  const canEnter = ph === "ended" && !S.admin;
+  $("rcode").disabled = !canEnter; $("rbtn").disabled = !canEnter;
+  $("waith").textContent = S.admin ? "Admin মোডে আছেন" : ph === "ended" ? "রেজাল্ট কোড বসান" : "সময় শেষ হওয়ার অপেক্ষা";
+  $("waitp").textContent = S.admin ? "প্যানেলের \"রেজাল্ট দেখাও\" সুইচ চালু করলে এই ব্রাউজারে solution খুলবে।" : ph === "ended" ? "স্যারের দেওয়া কোডটা এখানে বসান। আগে-পিছে ফাঁকা জায়গা বা ছোট হাতের অক্ষরে লিখলেও চলবে।" : "রাত ১০টার পরে স্যার একটা রেজাল্ট কোড দেবেন। কোডটা এখানে বসালেই solution খুলে যাবে।";
+  $("ressub").textContent = showSol ? "নিচের পাজলের যেকোনো টুকরোতে চাপুন। প্রতিটা Part আগেরটার উপর দাঁড়িয়ে, আর পাঁচটা টুকরো মিলেই পুরো লাইব্রেরি অ্যাপ।" : "সময় শেষ হলে এখানে প্রতিটা Part-এর লজিক, কাজের ধারা আর কোড ধাপে ধাপে খুলবে।";
+  // admin panel
+  $("admin").hidden = !S.admin;
+  $("tgres").setAttribute("aria-checked", String(S.showRes));
+  $("tgprev").setAttribute("aria-checked", String(S.preview));
+  if (showSol && !$("sol").dataset.built) buildSol();
+}
+
+// ---------- python highlighter ----------
+const KW = "def|return|if|elif|else|while|for|in|and|or|not|is|from|import|continue|break|True|False|None|class|try|except|finally|raise|with|as|pass|lambda";
+const TOK = new RegExp(`(#.*$)|(f?"[^"]*"|'[^']*')|\\b(${KW})\\b|\\b(\\d+(?:\\.\\d+)?)\\b|([A-Za-z_]\\w*)(?=\\()`, "g");
+function hl(line) {
+  let out = "", last = 0, m;
+  TOK.lastIndex = 0;
+  while ((m = TOK.exec(line))) {
+    out += esc(line.slice(last, m.index));
+    const cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "kw" : m[4] ? "nu" : "fn";
+    out += `<span class="${cls}">${esc(m[0])}</span>`;
+    last = TOK.lastIndex;
+  }
+  return out + esc(line.slice(last));
+}
+
+// ---------- puzzle ----------
+function piecePath(i, n) {
+  const W = 200, x = i * W, top = 14, bot = 124, a = 50, b = 88, r = 24;
+  let d = `M${x} ${top} H${x + W} V${a}`;
+  d += i < n - 1 ? ` C${x + W + r * 1.4} ${a - 8} ${x + W + r * 1.4} ${b + 8} ${x + W} ${b}` : "";
+  d += ` V${bot} H${x} V${b}`;
+  d += i > 0 ? ` C${x + r * 1.4} ${b + 8} ${x + r * 1.4} ${a - 8} ${x} ${a}` : "";
+  return d + " Z";
+}
+function puzzle() {
+  const n = S.sol.length;
+  const g = S.sol.map((p, i) => `<g class="pc" data-i="${i}" tabindex="0" role="button" aria-label="Part ${i + 1}: ${esc(p.piece)}"><path d="${piecePath(i, n)}"/><text class="n" x="${i * 200 + 22}" y="56">${bn(i + 1)}</text><text x="${i * 200 + 22}" y="98">${esc(p.piece)}</text></g>`).join("");
+  return `<div class="puz scroll"><svg viewBox="-2 0 1006 140" role="group" aria-label="পাঁচ টুকরোর পাজল">${g}</svg></div><div class="puzcap"><span>Part ১ + ২ → data · ৩ + ৪ → class আর নিজের error · ৫ → সব জুড়ে ফাইলে সেভ হওয়া অ্যাপ</span><span id="seen">০ / ৫ টুকরো দেখা হয়েছে</span></div>`;
+}
+
+// ---------- build solution UI ----------
+function buildSol() {
+  const el = $("sol");
+  el.dataset.built = "1";
+  el.innerHTML = puzzle() + `<div class="tabs" role="tablist">${S.sol.map((p, i) => `<button class="tab" role="tab" data-i="${i}" aria-selected="false">Part ${bn(i + 1)}</button>`).join("")}</div><div id="panel"></div>`;
+  el.querySelectorAll(".pc").forEach((g) => {
+    g.addEventListener("click", () => showPart(+g.dataset.i, true));
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showPart(+g.dataset.i, true); } });
+  });
+  el.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => showPart(+b.dataset.i)));
+  showPart(S.part);
+}
+
+let stepIdx = 0, timers = [];
+function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+function showPart(i, scroll) {
+  clearTimers();
+  S.part = i; S.seen.add(i); stepIdx = 0;
+  document.querySelectorAll(".pc").forEach((g) => { const k = +g.dataset.i; g.classList.toggle("on", k === i); g.classList.toggle("seen", S.seen.has(k) && k !== i); });
+  document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.i === i)));
+  $("seen").textContent = `${bn(S.seen.size)} / ৫ টুকরো দেখা হয়েছে`;
+  const p = S.sol[i];
+  const lines = p.code.split("\n");
+  $("panel").innerHTML = `<div class="panel">
+    <h3>${esc(p.title)}</h3>
+    <div class="pgrid">
+      <div class="box"><h4>লজিক</h4>${p.idea.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+      <div class="box"><h4>কাজের ধারা</h4><div class="flow">${p.flow.map((f) => `<span>${esc(f)}</span>`).join("<em>→</em>")}</div>
+        <h4 style="margin-top:18px">যেখানে সবাই আটকায়</h4><ul class="pit">${p.pitfalls.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+    </div>
+    <div class="coder">
+      <div class="code" id="code">${lines.map((l, k) => `<div class="ln" data-n="${k + 1}"><i>${k + 1}</i><span class="lc">${hl(l) || " "}</span></div>`).join("")}</div>
+      <div class="stepper">
+        <div class="sbox"><div class="c" id="stc"></div><p id="stx"></p></div>
+        <div class="dots" id="dots">${p.steps.map((s, k) => `<button data-k="${k}" aria-label="ধাপ ${k + 1}">${k + 1}</button>`).join("")}</div>
+        <div class="nav"><button class="btn l" id="prev">আগের ধাপ</button><button class="btn" id="next">পরের ধাপ</button></div>
+        <div><div class="runbar">${p.runs.map((r, k) => `<button class="btn l" data-r="${k}">চালাও: ${esc(r.label)}</button>`).join("")}</div><div class="term" id="term" aria-live="polite"><span style="color:#66739a">একটা টেস্ট চালিয়ে আউটপুট দেখুন</span></div></div>
+      </div>
+    </div>
+    ${p.sim ? simHTML() : ""}
+  </div>`;
+  $("prev").addEventListener("click", () => setStep(stepIdx - 1));
+  $("next").addEventListener("click", () => setStep(stepIdx + 1));
+  $("dots").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setStep(+b.dataset.k)));
+  document.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => runTerm(p.runs[+b.dataset.r])));
+  setStep(0);
+  if (p.sim) simInit();
+  if (scroll) $("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function setStep(k) {
+  const p = S.sol[S.part];
+  k = Math.max(0, Math.min(p.steps.length - 1, k));
+  stepIdx = k;
+  const st = p.steps[k];
+  document.querySelectorAll("#code .ln").forEach((ln) => {
+    const n = +ln.dataset.n;
+    ln.className = "ln" + (n >= st.from && n <= st.to ? " now" : n > st.to ? " later" : "");
+  });
+  $("stc").textContent = `ধাপ ${bn(k + 1)} / ${bn(p.steps.length)} · লাইন ${st.from === st.to ? st.from : st.from + "–" + st.to}`;
+  $("stx").textContent = st.text;
+  $("dots").querySelectorAll("button").forEach((b, j) => (b.className = j === k ? "on" : j < k ? "dn" : ""));
+  $("prev").disabled = k === 0;
+  $("next").textContent = k === p.steps.length - 1 ? "শেষ ধাপ" : "পরের ধাপ";
+  $("next").disabled = k === p.steps.length - 1;
+  const now = document.querySelector("#code .ln.now");
+  if (now) { const c = $("code"); const top = now.offsetTop - c.offsetTop - 40; if (top < c.scrollTop || top > c.scrollTop + c.clientHeight - 80) c.scrollTop = top; }
+}
+
+function runTerm(run) {
+  clearTimers();
+  const t = $("term");
+  t.textContent = "";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  run.lines.forEach((l, k) => {
+    timers.push(setTimeout(() => {
+      const d = document.createElement("div");
+      if (l.startsWith("> ")) { d.className = "in"; d.textContent = l.slice(2); }
+      else { d.textContent = l; if (/^✓|^মোট বই|^True|লোড হলো|সেভ হয়েছে|শুরু$/.test(l)) d.className = "rs"; if (/^✗/.test(l)) d.className = "bad"; }
+      t.appendChild(d);
+    }, reduce ? 0 : k * 260));
+  });
+}
+
+// ---------- Part 5 simulator ----------
+const LIBBOOKS = [["B1","Pather Panchali",2],["B2","Aranyak",1],["B3","Feluda",3],["B4","Byomkesh",0],["B5","Himu",4],["B6","Python 101",2]];
+const LIBPREM = new Set(["nila"]);
+function libRun(saved, cmds, logStart) {
+  const stock = {}; LIBBOOKS.forEach(([id, , c]) => (stock[id] = saved ? saved.stock[id] : c));
+  const mem = {}; // name -> {limit, prem, books}
+  const getM = (n) => (mem[n] ||= { prem: LIBPREM.has(n), limit: LIBPREM.has(n) ? 4 : 2, books: [] });
+  if (saved) for (const [n, ids] of Object.entries(saved.members)) getM(n).books = [...ids];
+  const title = (id) => LIBBOOKS.find((b) => b[0] === id)[1];
+  const log = [...logStart];
+  let json = saved ? JSON.stringify(saved, null, 2) : null;
+  const snap = () => ({ stock: { ...stock }, mem: JSON.parse(JSON.stringify(mem)), log: [...log], json });
+  const ev = [];
+  const head = saved ? "আগের হিসাব লোড হলো" : "নতুন লাইব্রেরি শুরু";
+  const startWhy = saved ? "লাইন ৮–১১: library.json পাওয়া গেল, json.load() আগের stock আর সদস্যদের list ফেরত আনল। রাফির বই এখনো তার কাছেই আছে!" : "লাইন ৮–১৬: library.json নেই, তাই open() দিল FileNotFoundError। except ধরল, books থেকে নতুন stock বানাল।";
+  for (const raw of cmds) {
+    const c = raw.trim().toLowerCase();
+    if (c === "quit") {
+      const data = { stock: { ...stock }, members: {} };
+      for (const [n, m] of Object.entries(mem)) data.members[n] = [...m.books];
+      json = JSON.stringify(data, null, 2);
+      ev.push({ cmd: raw, br: "quit", out: ["সেভ হয়েছে। পরেরবার এখান থেকেই শুরু হবে।"], why: "লাইন ৩৬–৩৭ break, তারপর লাইন ৬৫–৭৩: object থেকে সাধারণ dict বানিয়ে \"w\" মোডে library.json-এ লিখল। ডানের ফাইলটা দেখুন।", ...snap(), saved: data });
+      break;
+    }
+    if (c === "show") {
+      const out = LIBBOOKS.map(([id]) => `${id} | ${title(id)} | কপি: ${stock[id]}`);
+      for (const [n, m] of Object.entries(mem)) out.push(`${n}: [${m.books.map((x) => `'${x}'`).join(", ")}]`);
+      ev.push({ cmd: raw, br: "show", out, why: "লাইন ৩৮–৪৩: show কমান্ড try-তে ঢোকেই না। তাক আর সদস্যদের অবস্থা প্রিন্ট করে continue।", ...snap() });
+      continue;
+    }
+    const p = c.split(/\s+/).filter(Boolean);
+    let br, msg, why;
+    if (p.length !== 3) { br = "ValueError"; msg = "✗ এভাবে লিখুন: borrow নাম আইডি"; why = `লাইন ৪৫: split() দিল ${p.length}টা টুকরো, কিন্তু বসাতে চাই ৩টা variable-এ। ValueError, তাই লাইন ৫৪-এর except ধরল।`; }
+    else {
+      const [action, name, bid] = p, B = bid.toUpperCase();
+      if (action !== "borrow" && action !== "return") { br = "LibraryError"; msg = `✗ '${action}' কমান্ড চিনি না`; why = "লাইন ৪৬–৪৭: আমরা নিজেই raise LibraryError করলাম। লাইন ৫৮-এর except ধরল।"; }
+      else if (!(B in stock)) { br = "KeyError"; msg = `✗ ${B} আইডির কোনো বই নেই`; why = `লাইন ৪৮: shelf["${B}"] নেই, তাই KeyError। সদস্যও তৈরি হলো না, কারণ লাইন ৪৯-এ পৌঁছানোই হয়নি।`; }
+      else {
+        const m = getM(name);
+        if (action === "borrow") {
+          if (m.books.length >= m.limit) { br = "LibraryError"; msg = `✗ ${name}-এর লিমিট ${m.limit}টা, আগে একটা ফেরত দিন`; why = `Member.borrow() raise করল LimitError। সেটা LibraryError-এর সন্তান, তাই লাইন ৫৮-এর except ধরল।`; }
+          else if (stock[B] === 0) { br = "LibraryError"; msg = `✗ ${title(B)} এখন নেই`; why = `book.borrow() দিল False, তাই Member.borrow() raise করল NotAvailableError। এটাও LibraryError পরিবারের।`; }
+          else { stock[B]--; m.books.push(B); br = "else"; }
+        } else {
+          if (!m.books.includes(B)) { br = "LibraryError"; msg = `✗ ${name} তো ${title(B)} নেয়নি`; why = "return_book() নিজেই raise LibraryError করল। কপি বাড়ল না।"; }
+          else { m.books.splice(m.books.indexOf(B), 1); stock[B]++; br = "else"; }
+        }
+        if (br === "else") { msg = `✓ ${name}: ${action} ${title(B)}`; log.push(`${action} ${name} ${B}`); why = `try-তে কোনো error হয়নি, তাই লাইন ৬০-এর else চলল। ${action === "borrow" ? "কপি এক কমল" : "কপি এক বাড়ল"}, আর log.txt-এ "a" মোডে একটা লাইন যোগ হলো।`; }
+      }
+    }
+    ev.push({ cmd: raw, br, out: [msg], why, ...snap() });
+  }
+  return { head, startWhy, start: { stock: Object.fromEntries(LIBBOOKS.map(([id, , c]) => [id, saved ? saved.stock[id] : c])), mem: saved ? Object.fromEntries(Object.entries(saved.members).map(([n, ids]) => [n, { prem: LIBPREM.has(n), limit: LIBPREM.has(n) ? 4 : 2, books: [...ids] }])) : {}, log: [...logStart], json: saved ? JSON.stringify(saved, null, 2) : null }, ev };
+}
+function libChain(k) {
+  let saved = null, log = [], r;
+  for (let j = 0; j <= k; j++) {
+    r = libRun(saved, SIMTESTS[j].cmds, log);
+    const q = r.ev[r.ev.length - 1];
+    if (q && q.saved) saved = q.saved;
+    if (q) log = q.log;
+  }
+  return r;
+}
+window.__libChain = libChain;
+
+function simHTML() {
+  return `<div class="sim">
+    <h4>কমান্ড ধরে ধরে সিমুলেটর</h4>
+    <p class="lead">প্রতিটা কমান্ডে দেখুন try-এর পর কোন রাস্তা খুলল, তাকে কপি কীভাবে বদলাল, আর ফাইল দুটোয় কী লেখা হলো। রান ১ শেষ করে রান ২ চাপুন: প্রোগ্রাম নতুন করে চালু হবে, কিন্তু হিসাব ফাইল থেকে ফেরত আসবে।</p>
+    <div class="runbar" id="simtests">${SIMTESTS.map((t, k) => `<button class="btn l" data-t="${k}">${esc(t.label)}</button>`).join("")}</div>
+    <div class="balls" id="simballs"></div>
+    <div class="conds" id="simconds"></div>
+    <div class="why" id="simwhy"></div>
+    <div class="tiles" id="simtiles"></div>
+    <div class="mems" id="simmems"></div>
+    <div class="runbar" style="margin-top:14px"><button class="btn" id="simnext">পরের কমান্ড</button><button class="btn l" id="simauto">অটো চালাও</button><button class="btn g" id="simreset" style="background:var(--line);color:var(--ink)">রিসেট</button></div>
+    <div class="fgrid"><div><div class="fl">টার্মিনাল</div><div class="term" id="simterm"></div></div>
+      <div><div class="fl">📄 library.json</div><pre class="file" id="fjson"></pre><div class="fl">📄 log.txt</div><pre class="file" id="flog"></pre></div></div>
+    <div id="simfinal"></div>
+  </div>`;
+}
+let SIM = null, simAuto = null;
+function simInit() {
+  document.querySelectorAll("#simtests [data-t]").forEach((b) => b.addEventListener("click", () => simLoad(+b.dataset.t)));
+  $("simnext").addEventListener("click", simStep);
+  $("simauto").addEventListener("click", () => { if (simAuto) { simStop(); return; } $("simauto").textContent = "থামাও"; simAuto = setInterval(() => { if (!simStep()) simStop(); }, 1400); });
+  $("simreset").addEventListener("click", () => simLoad(SIM.k));
+  simLoad(0);
+}
+function simStop() { clearInterval(simAuto); simAuto = null; const a = $("simauto"); if (a) a.textContent = "অটো চালাও"; }
+function simLoad(k) {
+  simStop();
+  SIM = { k, r: libChain(k), i: 0 };
+  document.querySelectorAll("#simtests [data-t]").forEach((b) => (b.className = "btn " + (+b.dataset.t === k ? "" : "l")));
+  $("simterm").innerHTML = `<div class="rs">${esc(SIM.r.head)}</div>`;
+  $("simfinal").innerHTML = "";
+  simDraw();
+}
+const BR = [["try", "try"], ["ValueError", "except ValueError"], ["KeyError", "except KeyError"], ["LibraryError", "except LibraryError"], ["else", "else ✓"]];
+function simDraw() {
+  const { r, i } = SIM;
+  const e = i === 0 ? null : r.ev[i - 1];
+  const st = e || r.start;
+  $("simballs").innerHTML = SIMTESTS[SIM.k].cmds.map((c, j) => `<span class="bc ${j < i - 1 ? "done" : ""} ${j === i - 1 ? "cur" : ""}">${esc(c)}</span>`).join("");
+  let chips;
+  if (!e) chips = `<span class="cond">শুরু: ফাইল ${r.start.json ? "আছে → load" : "নেই → FileNotFoundError"}</span>`;
+  else if (e.br === "show" || e.br === "quit") chips = `<span class="cond">${e.br === "show" ? "show → continue (try বাদ)" : "quit → break → save"}</span>`;
+  else chips = BR.map(([k, lab]) => `<span class="cond ${k === "try" ? "" : k === e.br ? (k === "else" ? "" : "x") : "off"}">${lab}</span>`).join('<span class="arr">→</span>');
+  $("simconds").innerHTML = chips;
+  $("simwhy").innerHTML = e ? esc(e.why) : esc(r.startWhy) + " <b>পরের কমান্ড</b> চাপুন।";
+  const prev = i <= 1 ? r.start : r.ev[i - 2];
+  $("simtiles").innerHTML = LIBBOOKS.map(([id, t]) => `<div class="tile ${e && st.stock[id] !== prev.stock[id] ? "chg" : ""}"><small>${id} · ${esc(t)}</small><b>${st.stock[id]}</b></div>`).join("");
+  const ms = Object.entries(st.mem);
+  $("simmems").innerHTML = ms.length ? ms.map(([n, m]) => `<div class="mem"><b>${esc(n)}</b> <small>${m.prem ? "প্রিমিয়াম · লিমিট ৪" : "সাধারণ · লিমিট ২"}</small><span>${m.books.length ? m.books.map((x) => `<code>${x}</code>`).join(" ") : "<em>কোনো বই নেই</em>"}</span></div>`).join("") : `<div class="mem"><em>এখনো কোনো সদস্য নেই</em></div>`;
+  $("fjson").textContent = st.json || "(ফাইল নেই)";
+  $("fjson").classList.toggle("new", !!(e && e.br === "quit"));
+  $("flog").textContent = st.log.length ? st.log.join("\n") : "(ফাইল নেই)";
+  $("flog").classList.toggle("new", !!(e && e.br === "else"));
+  const done = i >= r.ev.length;
+  $("simnext").disabled = done;
+  if (done && !$("simfinal").innerHTML) {
+    $("simfinal").innerHTML = SIM.k === 0
+      ? `<div class="simdone">সব হিসাব library.json-এ সেভ হলো</div><p style="margin:10px 0 0;color:var(--muted)">এখন উপরে <b>${esc(SIMTESTS[1].label)}</b> চাপুন। প্রোগ্রাম নতুন করে চালু হবে, কিন্তু রাফির বই আর তাকের কপি ফাইল থেকে ফেরত আসবে। log.txt-এর পুরনো লাইনগুলোও থাকবে, কারণ "a" মোড।</p>`
+      : `<div class="simdone">রিস্টার্টেও কিছু হারায়নি</div><p style="margin:10px 0 0;color:var(--muted)">রাফি B1 ফেরত দিল বলে আবার নতুন বই নিতে পারল। log.txt-এ দুই রানের সব সফল কাজ পরপর জমা আছে।</p>`;
+  }
+}
+function simStep() {
+  if (!SIM || SIM.i >= SIM.r.ev.length) return false;
+  const e = SIM.r.ev[SIM.i];
+  const term = $("simterm");
+  const a = document.createElement("div"); a.className = "in"; a.textContent = `> ${e.cmd}`; term.appendChild(a);
+  for (const l of e.out) { const d = document.createElement("div"); d.textContent = l; if (l.startsWith("✗")) d.className = "bad"; else if (l.startsWith("✓") || l.startsWith("সেভ")) d.className = "rs"; term.appendChild(d); }
+  term.scrollTop = term.scrollHeight;
+  SIM.i++;
+  simDraw();
+  return SIM.i < SIM.r.ev.length;
+}
+
+// ---------- unlocking ----------
+async function unlock(code) {
+  const txt = await open(norm(code), BOX.sol);
+  S.sol = JSON.parse(txt);
+  S.code = code;
+}
+
+$("codeform").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const v = $("rcode").value;
+  if (!norm(v)) { $("rerr").textContent = "কোডটা লিখুন"; return; }
+  $("rbtn").disabled = true; $("rerr").textContent = "খোলা হচ্ছে…";
+  try { await unlock(v); store.set("lib-code", v); $("rerr").textContent = ""; render(); $("results").scrollIntoView({ behavior: "smooth" }); }
+  catch (err) { $("rerr").textContent = "কোডটা মিলছে না। আবার দেখে লিখুন।"; }
+  $("rbtn").disabled = phase(Date.now()) !== "ended";
+});
+
+// admin
+const modal = $("modal");
+$("aopen").addEventListener("click", () => { if (S.admin) { $("admin").classList.remove("min"); return; } modal.hidden = false; $("aemail").focus(); });
+$("aclose").addEventListener("click", () => (modal.hidden = true));
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.hidden = true; });
+$("aform").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("aerr").textContent = "যাচাই হচ্ছে…";
+  try {
+    if ($("aemail").value.trim().toLowerCase() !== CFG.admin) throw 0;
+    const rc = await open($("apass").value, BOX.adm);
+    await adminIn(rc);
+    store.set("lib-admin", rc, true);
+    modal.hidden = true; $("apass").value = ""; $("aerr").textContent = "";
+  } catch (err) { $("aerr").textContent = "ইমেইল বা পাসওয়ার্ড ভুল"; }
+});
+async function adminIn(rc) {
+  await unlock(rc);
+  S.admin = true;
+  $("acode").textContent = rc;
+  render();
+}
+$("aout").addEventListener("click", () => { S.admin = false; S.showRes = false; store.del("lib-admin", true); if (!store.get("lib-code")) { S.sol = null; $("sol").dataset.built = ""; $("sol").innerHTML = ""; } render(); });
+$("amin").addEventListener("click", () => { const a = $("admin"); a.classList.toggle("min"); $("amin").textContent = a.classList.contains("min") ? "বড় করো" : "ছোট করো"; });
+$("tgres").addEventListener("click", () => { S.showRes = !S.showRes; render(); if (S.showRes) { if (innerWidth < 700) { $("admin").classList.add("min"); $("amin").textContent = "বড় করো"; } $("results").scrollIntoView({ behavior: "smooth" }); } });
+$("tgprev").addEventListener("click", () => { S.preview = !S.preview; render(); });
+async function copy(text, btn) {
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = "কপি হয়েছে"; }
+  catch (e) { btn.textContent = "কপি হয়নি, হাতে লিখুন"; }
+  setTimeout(() => (btn.textContent = old), 1800);
+}
+$("acopy").addEventListener("click", (e) => copy(S.code || "", e.currentTarget));
+$("amsg").addEventListener("click", (e) => copy(`⏰ সময় শেষ! কিবোর্ড থেকে হাত সরান।\n\n🔓 রেজাল্ট কোড: *${S.code}*\n\nচ্যালেঞ্জের পেজে গিয়ে নিচের "রেজাল্ট কোড বসান" ঘরে কোডটা দিন। প্রতিটা Part-এর লজিক, কোড আর কমান্ড ধরে ধরে সিমুলেটর খুলে যাবে। এখন সবাই মিলে solution দেখব 📚`, e.currentTarget));
+
+$("cpydata").addEventListener("click", (e) => copy($("datacode").textContent, e.currentTarget));
+// boot
+$("mdate").textContent = CFG.dateLabel;
+(async () => {
+  const rc = store.get("lib-admin", true);
+  if (rc) { try { await adminIn(rc); } catch (e) { store.del("lib-admin", true); } }
+  const sc = store.get("lib-code");
+  if (!S.sol && sc && phase(Date.now()) === "ended") { try { await unlock(sc); $("rcode").value = sc; } catch (e) { store.del("lib-code"); } }
+  render();
+})();
+tick();
+setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
